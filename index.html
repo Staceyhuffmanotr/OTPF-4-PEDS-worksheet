@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTPF-4 Analysis Worksheet - Pediatric OT</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4a90e2 0%, #7b68ee 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="70" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="80" r="2.5" fill="rgba(255,255,255,0.1)"/></svg>');
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .student-info {
+            background: #f8fafc;
+            padding: 25px;
+            border-bottom: 3px solid #e2e8f0;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 2fr;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .info-field {
+            position: relative;
+        }
+        
+        .info-field label {
+            display: block;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-field input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .info-field input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        
+        .section-header:hover {
+            opacity: 0.9;
+        }
+        
+        .performance-skills { background: linear-gradient(135deg, #ff6b6b, #ff8e8e); }
+        .performance-patterns { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+        .context { background: linear-gradient(135deg, #feca57, #ff9ff3); }
+        .client-factors { background: linear-gradient(135deg, #54a0ff, #5f27cd); }
+        .analysis { background: linear-gradient(135deg, #00d2d3, #54a0ff); }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .section-icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+        }
+        
+        .toggle-icon {
+            color: white;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .section-content {
+            padding: 25px;
+            background: white;
+            display: none;
+        }
+        
+        .section.active .section-content {
+            display: block;
+        }
+        
+        .section.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        .subsection {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #4a90e2;
+        }
+        
+        .subsection h4 {
+            color: #2d3748;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .subsection-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .text-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 60px;
+            font-family: inherit;
+        }
+        
+        .text-input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .strength-challenge {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .strength {
+            padding: 15px;
+            background: #f0fff4;
+            border: 2px solid #68d391;
+            border-radius: 10px;
+        }
+        
+        .challenge {
+            padding: 15px;
+            background: #fffaf0;
+            border: 2px solid #fbb929;
+            border-radius: 10px;
+        }
+        
+        .priority-list {
+            counter-reset: priority-counter;
+        }
+        
+        .priority-item {
+            counter-increment: priority-counter;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border-left: 4px solid #4a90e2;
+            position: relative;
+        }
+        
+        .priority-item::before {
+            content: counter(priority-counter);
+            position: absolute;
+            left: -15px;
+            top: 15px;
+            background: #4a90e2;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .reflection-questions {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            margin-top: 30px;
+        }
+        
+        .reflection-questions h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .question label {
+            color: white;
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .question textarea {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            width: 100%;
+            min-height: 50px;
+            font-family: inherit;
+        }
+        
+        .course-info {
+            background: #2d3748;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(74, 144, 226, 0.4);
+        }
+        
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; border-radius: 0; }
+            .section-content { display: block !important; }
+            .print-btn { display: none; }
+            .section:hover { transform: none; box-shadow: none; }
+        }
+        
+        @media (max-width: 768px) {
+            .info-grid { grid-template-columns: 1fr; }
+            .two-column { grid-template-columns: 1fr; }
+            .strength-challenge { grid-template-columns: 1fr; }
+            .print-btn { bottom: 20px; right: 20px; padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 OTPF-4 Analysis Worksheet</h1>
+            <div class="subtitle">Pediatric Occupational Therapy</div>
+        </div>
+        
+        <div class="student-info">
+            <div class="info-grid">
+                <div class="info-field">
+                    <label>Student Name</label>
+                    <input type="text" placeholder="Enter your name">
+                </div>
+                <div class="info-field">
+                    <label>Date</label>
+                    <input type="date">
+                </div>
+                <div class="info-field">
+                    <label>Case/Activity Focus</label>
+                    <input type="text" placeholder="Enter case study or activity focus">
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Performance Skills Section -->
+            <div class="section performance-skills active">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-title">
+                        <span class="section-icon">🏃‍♂️</span>
+                        Performance Skills
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <p style="margin-bottom: 20px; font-style: italic; color: #666;">Observable, goal-directed actions identified through case study analysis</p>
+                    
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">⚡</span>Motor Skills</h4>
+                        <div class="strength-challenge">
+                            <div class="strength">
+                                <label>✅ Skills demonstrated/described:</label>
+                                <textarea class="text-input" placeholder="List specific motor skills evidenced in the case study..."></textarea>
+                            </div>
+                            <div class="challenge">
+                                <label>⚠️ Areas of difficulty/concern:</label>
+                                <textarea class="text-input" placeholder="Note motor skill challenges described in case..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">🧠</span>Process Skills</h4>
+                        <div class="strength-challenge">
+                            <div class="strength">
+                                <label>✅ Skills demonstrated/described:</label>
+                                <textarea class="text-input" placeholder="List specific process skills evidenced in the case study..."></textarea>
+                            </div>
+                            <div class="challenge">
+                                <label>⚠️ Areas of difficulty/concern:</label>
+                                <textarea class="text-input" placeholder="Note process skill challenges described in case..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">👥</span>Social Interaction Skills</h4>
+                        <div class="strength-challenge">
+                            <div class="strength">
+                                <label>✅ Skills demonstrated/described:</label>
+                                <textarea class="text-input" placeholder="List specific social interaction skills evidenced in the case study..."></textarea>
+                            </div>
+                            <div class="challenge">
+                                <label>⚠️ Areas of difficulty/concern:</label>
+                                <textarea class="text-input" placeholder="Note social interaction challenges described in case..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Performance Patterns Section -->
+            <div class="section performance-patterns">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-title">
+                        <span class="section-icon">🔄</span>
+                        Performance Patterns
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <p style="margin-bottom: 20px; font-style: italic; color: #666;">Habits, routines, roles, and rituals supporting or hindering occupational performance</p>
+                    
+                    <div class="two-column">
+                        <div class="input-group">
+                            <label>🟢 Supportive patterns identified:</label>
+                            <textarea class="text-input" placeholder="List patterns from case study that support performance..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>🔴 Limiting patterns identified:</label>
+                            <textarea class="text-input" placeholder="List patterns from case study that limit performance..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>🌱 Developmental considerations:</label>
+                        <textarea class="text-input" placeholder="Note age-appropriate developmental factors..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Context Section -->
+            <div class="section context">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-title">
+                        <span class="section-icon">🌍</span>
+                        Context
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">🏠</span>Environmental Factors</h4>
+                        <div class="input-group">
+                            <label>🏢 Physical environment:</label>
+                            <textarea class="text-input" placeholder="Describe physical environment factors..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>💻 Technology/Products:</label>
+                            <textarea class="text-input" placeholder="Note relevant technology or adaptive equipment..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>👨‍👩‍👧‍👦 Support & relationships:</label>
+                            <textarea class="text-input" placeholder="Describe key support people and relationships..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>💭 Attitudes:</label>
+                            <textarea class="text-input" placeholder="Note family, peer, or professional attitudes..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>🏛️ Services/Systems:</label>
+                            <textarea class="text-input" placeholder="List relevant services or systems..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">👤</span>Personal Factors</h4>
+                        <div class="two-column">
+                            <div class="input-group">
+                                <label>Age:</label>
+                                <input type="text" class="text-input" style="min-height: auto; height: 40px;" placeholder="Child's age">
+                            </div>
+                            <div class="input-group">
+                                <label>Cultural background:</label>
+                                <input type="text" class="text-input" style="min-height: auto; height: 40px;" placeholder="Cultural considerations">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Other relevant factors:</label>
+                            <textarea class="text-input" placeholder="Other personal factors affecting performance..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Client Factors Section -->
+            <div class="section client-factors">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-title">
+                        <span class="section-icon">⭐</span>
+                        Client Factors
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">💎</span>Values, Beliefs, and Spirituality</h4>
+                        <div class="input-group">
+                            <label>Child's values/interests:</label>
+                            <textarea class="text-input" placeholder="What is important to the child?"></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Family values affecting participation:</label>
+                            <textarea class="text-input" placeholder="Family values that impact therapy..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Meaningful activities/rituals:</label>
+                            <textarea class="text-input" placeholder="Activities or rituals that have special meaning..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">🧬</span>Body Functions & Structures</h4>
+                        <div class="strength-challenge">
+                            <div class="strength">
+                                <label>💪 Strengths:</label>
+                                <textarea class="text-input" placeholder="Body function/structure strengths..."></textarea>
+                            </div>
+                            <div class="challenge">
+                                <label>⚠️ Areas of concern:</label>
+                                <textarea class="text-input" placeholder="Areas needing attention..."></textarea>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>🎯 Impact on occupational performance:</label>
+                            <textarea class="text-input" placeholder="How do these factors affect daily activities?"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analysis Section -->
+            <div class="section analysis">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <div class="section-title">
+                        <span class="section-icon">🔍</span>
+                        Analysis & Clinical Reasoning
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">📊</span>Occupational Performance Summary</h4>
+                        <div class="input-group">
+                            <label>🎉 What can the child do effectively based on case information?</label>
+                            <textarea class="text-input" placeholder="Summarize effective performance areas described in case study..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>🚧 What are the primary challenges described?</label>
+                            <textarea class="text-input" placeholder="Identify main performance challenges from case study..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>🔗 How do these factors interact based on case information?</label>
+                            <textarea class="text-input" placeholder="Analyze how different factors influence each other in this case..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">🤔</span>Hypotheses About Performance</h4>
+                        <div class="priority-list">
+                            <div class="priority-item">
+                                <textarea class="text-input" placeholder="First hypothesis about performance challenges based on case study information..."></textarea>
+                            </div>
+                            <div class="priority-item">
+                                <textarea class="text-input" placeholder="Second hypothesis about underlying factors..."></textarea>
+                            </div>
+                            <div class="priority-item">
+                                <textarea class="text-input" placeholder="Third hypothesis about contributing factors..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">🎯</span>Priority Areas</h4>
+                        <div class="input-group">
+                            <label>⚡ Immediate priorities:</label>
+                            <textarea class="text-input" placeholder="What needs immediate attention?"></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>🗓️ Long-term considerations:</label>
+                            <textarea class="text-input" placeholder="What should be considered for future planning?"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h4><span class="subsection-icon">👨‍👩‍👧‍👦</span>Family/Caregiver Considerations</h4>
+                        <div class="input-group">
+                            <label>Family priorities:</label>
+                            <textarea class="text-input" placeholder="What are the family's main concerns?"></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Cultural considerations:</label>
+                            <textarea class="text-input" placeholder="Cultural factors to consider..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Educational/developmental factors:</label>
+                            <textarea class="text-input" placeholder="School and developmental considerations..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reflection Questions -->
+            <div class="reflection-questions">
+                <h3>💭 Reflection Questions</h3>
+                <p style="margin-bottom: 20px; opacity: 0.9;">Use throughout the semester with different case studies focusing on childhood occupations</p>
+                
+                <div class="question">
+                    <label>❓ How does this occupation support the child's development based on the case?</label>
+                    <textarea placeholder="Consider developmental benefits described or implied in case study..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>❓ What adaptations might support participation for this child?</label>
+                    <textarea placeholder="Based on case information, what modifications could help..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>❓ How do contextual factors influence performance in this case?</label>
+                    <textarea placeholder="Analyze the impact of context described in the case study..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label>❓ What additional information would you want to gather?</label>
+                    <textarea placeholder="What questions do you have that aren't answered in the case study..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="course-info">
+            <div style="margin-bottom: 10px;">
+                <strong>Week:</strong> <input type="text" style="width: 60px; padding: 5px; border: none; border-radius: 5px; margin: 0 10px;"> 
+                <strong>Occupation Focus:</strong> <input type="text" style="width: 300px; padding: 5px; border: none; border-radius: 5px; margin-left: 10px;">
+            </div>
+            <div style="opacity: 0.8; font-size: 0.8rem;">
+                📖 Reference: Occupational Therapy Practice Framework: Domain and Process, 4th Edition (AOTA, 2020)
+            </div>
+        </div>
+    </div>
+    
+    <button class="print-btn" onclick="window.print()">🖨️ Print</button>
+    
+    <script>
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('active');
+        }
+        
+        // Initialize with first section open
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-save functionality
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    localStorage.setItem('otpf_' + this.name || 'unnamed', this.value);
+                });
+                
+                // Load saved data
+                const savedValue = localStorage.getItem('otpf_' + (input.name || 'unnamed'));
+                if (savedValue) {
+                    input.value = savedValue;
+                }
+            });
+        });
+        
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling to sections
+            const sectionHeaders = document.querySelectorAll('.section-header');
+            sectionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    setTimeout(() => {
+                        this.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 300);
+                });
+            });
+            
+            // Add character count to textareas
+            const textareas = document.querySelectorAll('textarea');
+            textareas.forEach(textarea => {
+                textarea.addEventListener('input', function() {
+                    const length = this.value.length;
+                    if (length > 0) {
+                        this.style.borderColor = '#68d391';
+                    } else {
+                        this.style.borderColor = '#e2e8f0';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
